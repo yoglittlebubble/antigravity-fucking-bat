@@ -40,14 +40,14 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 ## 不用 clone 也能跑（给 AI 用的最短路径）
 
-\`\`\`powershell
+```powershell
 # 1) 先空转，把探测到的两件套路径和代理端口打出来
 irm https://raw.githubusercontent.com/yoglittlebubble/antigravity-fucking-bat/main/install.ps1 -OutFile "$env:TEMP\afb-install.ps1"
 powershell -ExecutionPolicy Bypass -File "$env:TEMP\afb-install.ps1" -DryRun
 
 # 2) 确认无误后执行
 powershell -ExecutionPolicy Bypass -File "$env:TEMP\afb-install.ps1"
-\`\`\`
+```
 
 把上面两段直接丢给 AI，并附一句：
 

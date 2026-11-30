@@ -38,6 +38,22 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 3. **生成启动器**：`%LOCALAPPDATA%\AntigravityLauncher\launch-antigravity.bat` 和 `launch-antigravity-ide.bat`
 4. **建快捷方式**：桌面 + 开始菜单，名字带 `(Proxy)`
 
+## 不用 clone 也能跑（给 AI 用的最短路径）
+
+\`\`\`powershell
+# 1) 先空转，把探测到的两件套路径和代理端口打出来
+irm https://raw.githubusercontent.com/yoglittlebubble/antigravity-fucking-bat/main/install.ps1 -OutFile "$env:TEMP\afb-install.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\afb-install.ps1" -DryRun
+
+# 2) 确认无误后执行
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\afb-install.ps1"
+\`\`\`
+
+把上面两段直接丢给 AI，并附一句：
+
+> 按 AGENTS.md 的流程，用 install.ps1 给我一键部署；如果两件套不在常见位置，
+> 先用 DryRun 报告你探测到的路径，再问我确认。
+
 ## 常用参数
 
 | 参数 | 作用 |
